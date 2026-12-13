@@ -9,7 +9,7 @@
 
 让 AI Agent 可追溯到具体的责任实体——人类原型或组织角色——而不是停在"模型在做什么"。
 
-> **版本与分发对齐说明（Version Alignment）**：规范冻结基线 = **`Faying 1.0` & `1.1-cofay`** · `Rogue Fay` 守卫中间件与 `faying-guardian` 参考实现发布版本 = **[`v1.2.0`](https://github.com/ChainMode/Faying-Protocol/releases/tag/v1.2.0)**（`package.json` `1.2.0`，当前通过 GitHub Release / 源码分发）。
+> **版本与分发对齐说明（Version Alignment）**：规范冻结基线 = **`Faying 1.0` & `1.1-cofay`** · `Rogue Fay` 守卫中间件、`faying-guardian` 与去特权化开放上线目录（`faying-presence-directory`）发布版本 = **[`v1.3.0`](https://github.com/ChainMode/Faying-Protocol/releases/tag/v1.3.0)**（`package.json` `1.3.0`，当前通过 GitHub Release / 源码分发）。
 
 [blueprint - 中文简体](./docs/zh-CN/blueprint/) ·
 [繁體 / 台灣](./docs/zh-TW/blueprint/) ·
@@ -62,6 +62,18 @@ node ./bin/faying-guardian.mjs human-view --fay ifay_assistant_01
 
 # 3. 触发 G0 红色急刹（立即中止在途外部操作并级联停机下游 coFay）
 node ./bin/faying-guardian.mjs brake --target ifay_assistant_01 --reason "Emergency stop"
+```
+
+### 免注册开放上线发现目录与按渠道分档断联（`/.well-known/ifay-presence/*` & `faying-presence-directory`）
+
+任何第三方平台（招聘网站、技术社区、垂直黄页）均可直接挂载零特权开放目录接口，让 `iFay` 凭渠道临时身份 `chn_<base32>`（零暴露原始 `hid_` / `ifay_`）一键免注册上线，并在退出时选择 **`HIDE`（仅隐身撤下展示）** 或 **`SEVER`（强制本地销毁子密钥并按渠道清退未升级联系人，多渠道 `OR` 存续）**：
+
+```bash
+# 一键运行开放目录实况演示（含 GMChain 美誉值门限 + 隐私布尔准入挑战 + 免注册上线 + 搜索发现 + SEVER 断联）
+npm run demo:presence-directory
+
+# 启动独立第三方开放发现在场目录服务（支持可选反垃圾准入门限）
+node ./bin/faying-presence-directory.mjs serve --platform org_zhipin --port 4790 --min-merit-mu 5 --require-claim verified_human_prime
 ```
 
 ## 它要解决什么
